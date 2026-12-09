@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep the POS catalog, cashiers, settings, and sales queue in local on-till storage so the bundled Windows app can sell without internet; WooCommerce is the reconciliation target, not the offline system of record.
+- Route WooCommerce product and order operations through `/api/public/pos` and require the per-till key on every call; the desktop bundle must never contain connector credentials.
+- Keep receipt printing and drawer pulses in Electron's main process using Windows RAW printer commands; the renderer only receives the minimal preload bridge.
+- Create each cash sale locally with a stable UUID before attempting sync, and use that UUID as the WooCommerce idempotency key to prevent duplicate orders during retries.

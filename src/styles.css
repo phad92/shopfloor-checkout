@@ -134,13 +134,13 @@
   .pos-card {
     @apply rounded-2xl border border-border/80 bg-card shadow-soft;
   }
-  .pos-button {
+  .pos-button, .pos-button-primary, .pos-button-accent, .pos-button-secondary, .pos-button-ghost {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition-all duration-200 outline-none focus-visible:ring-4 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-45;
   }
-  .pos-button-primary { @apply pos-button bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0; }
-  .pos-button-accent { @apply pos-button bg-accent text-accent-foreground hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0; }
-  .pos-button-secondary { @apply pos-button border border-border bg-card text-foreground hover:border-ring hover:bg-secondary; }
-  .pos-button-ghost { @apply pos-button text-muted-foreground hover:bg-secondary hover:text-foreground; }
+  .pos-button-primary { @apply bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0; }
+  .pos-button-accent { @apply bg-accent text-accent-foreground hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0; }
+  .pos-button-secondary { @apply border border-border bg-card text-foreground hover:border-ring hover:bg-secondary; }
+  .pos-button-ghost { @apply text-muted-foreground hover:bg-secondary hover:text-foreground; }
   .pos-icon-button {
     @apply inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground transition hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/20;
   }

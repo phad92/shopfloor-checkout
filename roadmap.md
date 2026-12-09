@@ -1,9 +1,12 @@
 # POS roadmap
 
-- [ ] Build the touch-first till, product search, barcode entry, and cash payment flow
-- [ ] Add secure local cashier PIN authentication and admin-managed cashiers
-- [ ] Persist offline products, cashiers, sales, and reconciliation state locally
-- [ ] Connect WooCommerce product sync and idempotent order reconciliation
-- [ ] Add Windows thermal receipt printing and cash-drawer trigger through Electron
-- [ ] Verify core POS rules and the complete offline-to-synced sale flow
+- [x] Build the touch-first till, product search, barcode entry, and cash payment flow
+- [x] Add secure local cashier PIN authentication and admin-managed cashiers
+- [x] Persist offline products, cashiers, sales, and reconciliation state locally
+- [x] Implement WooCommerce product sync and idempotent order reconciliation endpoints
+- [ ] Connect the existing WooCommerce store — blocked until the user completes the connection
+- [x] Add Windows thermal receipt printing and cash-drawer trigger through Electron
+- [x] Verify core POS rules and the complete offline cash-sale flow
+- [ ] Verify live WooCommerce reconciliation — blocked by the store connection
 - [ ] Package and inspect a Windows x64 desktop build
+- [ ] Verify physical receipt printing and drawer kick — requires the Windows printer hardware

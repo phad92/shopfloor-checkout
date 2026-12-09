@@ -43,7 +43,7 @@ export function SettingsScreen({ database, onUpdate, onTestConnection, testingCo
   async function addCashier(event: FormEvent) {
     event.preventDefault();
     const pinError = validatePin(newPin);
-    if (pinError) return toast.error(pinError);
+    if (pinError) { toast.error(pinError); return; }
     if (!newName.trim()) return;
     setBusy(true);
     const { hash, salt } = await hashPin(newPin);
@@ -56,7 +56,7 @@ export function SettingsScreen({ database, onUpdate, onTestConnection, testingCo
   async function resetPin(cashier: Cashier) {
     const pin = resetPins[cashier.id] ?? "";
     const pinError = validatePin(pin);
-    if (pinError) return toast.error(pinError);
+    if (pinError) { toast.error(pinError); return; }
     const { hash, salt } = await hashPin(pin);
     onUpdate((current) => ({ ...current, cashiers: current.cashiers.map((item) => item.id === cashier.id ? { ...item, pinHash: hash, pinSalt: salt } : item) }));
     setResetPins((current) => ({ ...current, [cashier.id]: "" }));

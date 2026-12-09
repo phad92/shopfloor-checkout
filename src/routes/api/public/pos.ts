@@ -35,6 +35,18 @@ const requestSchema = z.discriminatedUnion("action", [
 ]);
 
 type WooKeys = { gatewayKey: string; connectionKey: string };
+type WooProduct = {
+  id?: unknown;
+  type?: unknown;
+  name?: unknown;
+  sku?: unknown;
+  meta_data?: unknown;
+  price?: unknown;
+  regular_price?: unknown;
+  stock_quantity?: unknown;
+  categories?: unknown;
+};
+type WooOrder = { id?: unknown; number?: unknown; meta_data?: unknown };
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: corsHeaders });
@@ -114,7 +126,7 @@ export const Route = createFileRoute("/api/public/pos")({
                 console.error(`WooCommerce product sync [${response.status}]: ${detail}`);
                 return json({ ok: false, error: `Product sync failed (${response.status}): ${detail}` }, 502);
               }
-              const batch = await response.json() as Array<Record<string, unknown>>;
+              const batch = await response.json() as WooProduct[];
               products.push(...batch);
               if (batch.length < 100) break;
             }
@@ -143,7 +155,7 @@ export const Route = createFileRoute("/api/public/pos")({
             console.error(`WooCommerce order lookup [${lookup.status}]: ${detail}`);
             return json({ ok: false, error: `Could not check for an existing order (${lookup.status}): ${detail}` }, 502);
           }
-          const existing = await lookup.json() as Array<Record<string, unknown>>;
+          const existing = await lookup.json() as WooOrder[];
           const duplicate = existing.find((order) => Array.isArray(order.meta_data) && order.meta_data.some((entry) => {
             const meta = entry as { key?: unknown; value?: unknown };
             return meta.key === "_pos_sale_id" && meta.value === sale.id;
